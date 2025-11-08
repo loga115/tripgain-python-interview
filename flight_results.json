@@ -1,0 +1,13 @@
+[
+  {
+    "searchdatetime": "2025-11-08T06:29:07.794177+00:00",
+    "origin": "BLR",
+    "destination": "DEL",
+    "airline": "SpiceJet",
+    "flight_number": "SG-535",
+    "departure_time": "16:25",
+    "arrival_time": "19:20",
+    "duration": "02h : 55m",
+    "price": 6905.0
+  }
+]
