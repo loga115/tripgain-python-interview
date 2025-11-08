@@ -50,7 +50,7 @@ async def scrape_flights(origin: str, destination: str, journey_date: str = None
         submit_btn = await page.query_selector("input[type='submit']")
         await submit_btn.click()
         await page.wait_for_load_state("domcontentloaded")
-        await page.wait_for_timeout(10000)
+        await page.wait_for_timeout(10000) # every flight takes time to load
         await page.wait_for_selector("[id^='Flight_']")
 
         cards = await page.query_selector_all("[id^='Flight_']")
@@ -58,14 +58,20 @@ async def scrape_flights(origin: str, destination: str, journey_date: str = None
 
         for element in cards:
             try:
-                airline_details = list((await element.query_selector("div.d-flex.justify-content-start")).inner_text().strip().split("\n"))
+                airline_element = await element.query_selector("div.d-flex.justify-content-start")
+                airline_text = await airline_element.inner_text()
+                airline_details = list(airline_text.strip().split("\n"))
                 airline_name = airline_details[0]
                 flight_number = airline_details[-1]
 
-                departure_details = list((await element.query_selector("div.col-4.col-md-3.text-right.p-0")).inner_text().strip().split("\n"))
+                departure_element = await element.query_selector("div.col-4.col-md-3.text-right.p-0")
+                departure_text = await departure_element.inner_text()
+                departure_details = list(departure_text.strip().split("\n"))
                 departure_time = departure_details[1]
                 
-                arrival_details = list((await element.query_selector("div.col-4.col-md-3.text-left.p-0")).inner_text().strip().split("\n"))
+                arrival_element = await element.query_selector("div.col-4.col-md-3.text-left.p-0")
+                arrival_text = await arrival_element.inner_text()
+                arrival_details = list(arrival_text.strip().split("\n"))
                 arrival_time = arrival_details[1]
 
                 price_element = await element.query_selector("p.text-gray.roboto_font.mb-0.text-primary.ng-binding.ng-scope.h4")
